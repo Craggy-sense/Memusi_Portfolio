@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memusi Robi, software engineer in Nairobi</title>
+<meta name="description" content="Software engineer in Nairobi. APIs, payments, self-hosted infrastructure, and AI tools for local languages and healthcare. BBIT student at Strathmore University, CEH certified.">
+<meta property="og:title" content="Memusi Robi, software engineer in Nairobi">
+<meta property="og:description" content="APIs, payments, self-hosted infrastructure, and AI tools for local languages and healthcare.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: left-aligned editorial page with a live dot field behind the hero.
+   Palette from the Kenyan flag: ink, red, green. Tri-colour rule is the only ornament. */
+:root {
+  --bg: #f2f4f1;
+  --surface: #ffffff;
+  --ink: #0d1512;
+  --muted: #53605a;
+  --line: #d6dcd7;
+  --red: #b3172a;
+  --green: #00693e;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0f0d; --surface: #111a16; --ink: #e9f0ec; --muted: #9aa8a1; --line: #233029;
+    --red: #ff5d63; --green: #34c985; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0f0d; --surface: #111a16; --ink: #e9f0ec; --muted: #9aa8a1; --line: #233029;
+  --red: #ff5d63; --green: #34c985; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: var(--bg); padding: 8px 14px; border-radius: 6px; z-index: 10; }
+.skip:focus { left: 8px; }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; letter-spacing: -0.02em; }
+.mono { font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+
+/* header */
+.flag { height: 6px; background: linear-gradient(90deg, var(--ink) 0 33.3%, var(--red) 33.3% 66.6%, var(--green) 66.6% 100%); }
+header.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.nav { display: flex; align-items: center; gap: 16px; min-height: 60px; }
+@media (max-width: 820px) { .nav a.l { display: none; } }
+@media (max-width: 460px) { .clock { display: none; } }
+.brand { font-family: var(--display); font-weight: 800; font-size: 1.15rem; text-decoration: none; margin-right: auto; }
+.nav a.l { text-decoration: none; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
+.nav a.l:hover { color: var(--ink); }
+.clock { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 var(--green); animation: pulse 2.4s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.theme { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 14px; font: 500 0.85rem var(--body); cursor: pointer; }
+.theme:hover { border-color: var(--ink); }
+
+/* hero */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+#field { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: .55;
+  -webkit-mask-image: linear-gradient(100deg, transparent 8%, #000 70%); mask-image: linear-gradient(100deg, transparent 8%, #000 70%); }
+@media (min-width: 900px) { #field { opacity: 1; } }
+.hero .wrap { position: relative; padding-block: clamp(56px, 9vw, 120px) clamp(48px, 7vw, 88px); }
+.hero h1 { font-size: clamp(3.2rem, 11vw, 8rem); line-height: 0.92; font-weight: 800; }
+.hero h1 span { color: var(--red); }
+.lede { max-width: 38ch; font-size: clamp(1.2rem, 2.4vw, 1.6rem); line-height: 1.35; margin: 28px 0 0; font-weight: 500; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 12px; margin: 26px 0 0; padding: 0; list-style: none; }
+.facts li { font-family: var(--mono); font-size: 0.8125rem; border: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 80%, transparent); padding: 6px 12px; border-radius: 999px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 2px solid var(--ink); }
+.btn.solid { background: var(--ink); color: var(--bg); }
+.btn.solid:hover { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.ghost:hover { background: var(--ink); color: var(--bg); }
+.coords { position: absolute; right: 20px; bottom: 14px; z-index: 1; }
+
+/* sections */
+section { padding-block: clamp(56px, 8vw, 96px); border-bottom: 1px solid var(--line); }
+.head { display: flex; align-items: end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 32px; }
+.head h2 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1; }
+
+/* work */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { appearance: none; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 7px 16px; font: 500 0.9rem var(--body); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 12px; position: relative; transition: transform .2s, border-color .2s; }
+.card:hover { transform: translateY(-3px); border-color: var(--ink); }
+.card[hidden] { display: none; }
+.card h3 { font-size: 1.45rem; line-height: 1.1; }
+.card p { margin: 0; color: var(--muted); font-size: 1rem; }
+.tag { font-family: var(--mono); font-size: 0.75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--green); }
+.badge { display: inline-block; align-self: flex-start; font-size: 0.82rem; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: color-mix(in srgb, var(--red) 12%, transparent); color: var(--red); }
+.stack { display: flex; flex-wrap: wrap; gap: 6px; margin: auto 0 0; padding: 12px 0 0; list-style: none; border-top: 1px dashed var(--line); }
+.stack li { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+.card a.src { font-weight: 600; font-size: 0.95rem; }
+
+
+/* maze */
+.maze-wrap { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 1fr); gap: 24px; align-items: start; }
+@media (max-width: 860px) { .maze-wrap { grid-template-columns: 1fr; } }
+#mazeCanvas { width: 100%; display: block; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; touch-action: none; cursor: pointer; }
+#mazeCanvas:focus-visible { outline: 3px solid var(--red); outline-offset: 4px; }
+.hint { margin: 10px 0 0; color: var(--muted); font-size: .95rem; }
+.panel { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; padding: 22px; display: grid; gap: 16px; }
+.meter { height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--green), var(--red)); transition: width .3s; }
+.found { min-height: 150px; }
+.found h3 { font-size: 1.5rem; margin: 6px 0 8px; }
+.found p { margin: 0; color: var(--muted); }
+.found .tag.grow { color: var(--red); }
+.bag { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.bag li { font-size: .85rem; border-radius: 6px; padding: 3px 10px; background: color-mix(in srgb, var(--green) 14%, transparent); }
+.bag li.grow { background: transparent; border: 1px dashed var(--muted); }
+.bag li.empty { background: transparent; color: var(--muted); padding-left: 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.small { appearance: none; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 8px; padding: 7px 12px; font: 500 .88rem var(--body); cursor: pointer; text-decoration: none; }
+.small:hover { border-color: var(--ink); }
+.dpad { display: grid; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(2, 46px); gap: 6px; margin-left: auto; }
+.dpad button { appearance: none; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; font-size: 1.1rem; cursor: pointer; }
+.dpad button:hover { border-color: var(--ink); }
+.dpad .u { grid-column: 2; } .dpad .l { grid-row: 2; grid-column: 1; } .dpad .d { grid-row: 2; grid-column: 2; } .dpad .r { grid-row: 2; grid-column: 3; }
+
+/* path */
+.path { display: grid; gap: 0; max-width: 820px; }
+.job { display: grid; grid-template-columns: 170px 1fr; gap: 8px 28px; padding: 24px 0; border-top: 1px solid var(--line); }
+.job:first-child { border-top: 0; padding-top: 0; }
+.job h3 { font-size: 1.4rem; margin-bottom: 4px; }
+.job .org { color: var(--muted); margin: 0 0 10px; }
+.job ul { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
+@media (max-width: 640px) { .job { grid-template-columns: 1fr; } }
+
+/* stack */
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.tier { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 22px; }
+.tier h3 { font-size: 1.15rem; margin-bottom: 4px; }
+.tier .mono { display: block; margin-bottom: 14px; text-transform: none; letter-spacing: 0; }
+.tier ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.tier li { font-size: 0.92rem; border-radius: 6px; padding: 3px 10px; background: color-mix(in srgb, var(--green) 11%, transparent); }
+.tier.two li { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.tier.three li { background: transparent; border: 1px dashed var(--muted); }
+
+/* credentials + contact */
+.creds { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px 40px; }
+.creds ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+.creds li strong { display: block; font-weight: 600; }
+.creds li span { color: var(--muted); font-size: 0.95rem; }
+.contact { border-bottom: 0; }
+.contact h2 { font-size: clamp(2.4rem, 8vw, 5.5rem); line-height: 0.95; }
+.contact p { max-width: 46ch; color: var(--muted); font-size: 1.15rem; }
+footer { padding: 28px 0 40px; border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .dot { animation: none; } .card { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to work</a>
+<div class="flag" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Memusi Robi</a>
+    <a class="l" href="#maze">Maze</a>
+    <a class="l" href="#work">Work</a>
+    <a class="l" href="#path">Path</a>
+    <a class="l" href="#stack">Stack</a>
+    <a class="l" href="#contact">Contact</a>
+    <span class="clock" title="Local time in Nairobi"><span class="dot" aria-hidden="true"></span><span id="clock">Nairobi</span></span>
+    <button class="theme" id="theme" type="button" aria-label="Switch between light and dark theme">Theme</button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <canvas id="field" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <p class="mono">Software engineer · Nairobi, Kenya</p>
+      <h1>Memusi<br><span>Robi</span></h1>
+      <p class="lede">I keep the websites, servers and payments of a 200-dealer Kenyan business running, test banking integrations, and build AI for Kikuyu, Swahili and cancer care.</p>
+      <ul class="facts">
+        <li>3+ years building software</li>
+        <li>BBIT, Strathmore University · Aug 2027</li>
+        <li>CEH certified</li>
+      </ul>
+      <div class="cta">
+        <a class="btn solid" href="https://github.com/Craggy-sense">GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/memusi-robi-0b43601b1">LinkedIn</a>
+        <a class="btn ghost" href="#maze">Enter the maze</a>
+      </div>
+    </div>
+    <span class="mono coords" aria-hidden="true">1.286° S, 36.817° E</span>
+  </div>
+
+
+  <section id="maze">
+    <div class="wrap">
+      <div class="head"><h2>Find the skills. Reach the exit.</h2><p class="mono" style="margin:0">A small maze, built by hand</p></div>
+      <div class="maze-wrap">
+        <div>
+          <canvas id="mazeCanvas" tabindex="0" role="application" aria-label="Maze game. Use the arrow keys or W A S D to move. Green rings are skills. The striped square is the exit."></canvas>
+          <p class="hint">Click the maze, then use the arrow keys or WASD. On a phone, swipe or use the buttons. Every green ring is something I have really used.</p>
+        </div>
+        <aside class="panel" aria-label="Skills found">
+          <div>
+            <div class="row" style="justify-content:space-between"><span class="mono">Skills found</span><span class="mono" id="mcount">0 / 11</span></div>
+            <div class="meter" aria-hidden="true"><i id="mbar"></i></div>
+          </div>
+          <div class="found" id="mfound" aria-live="polite">
+            <span class="tag">Start here</span>
+            <h3>Walk into a green ring.</h3>
+            <p>Each one opens a note on where I used that skill. The striped square at the far end is the exit.</p>
+          </div>
+          <ul class="bag" id="mbag"><li class="empty">Nothing collected yet</li></ul>
+          <div class="row">
+            <button class="small" id="mreset" type="button">Restart</button>
+            <button class="small" id="mall" type="button">Show every skill</button>
+            <a class="small" href="#work">Skip the maze</a>
+            <div class="dpad" aria-label="Move">
+              <button class="u" type="button" data-d="u" aria-label="Move up">▲</button>
+              <button class="l" type="button" data-d="l" aria-label="Move left">◀</button>
+              <button class="d" type="button" data-d="d" aria-label="Move down">▼</button>
+              <button class="r" type="button" data-d="r" aria-label="Move right">▶</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>Selected work</h2>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="chip" type="button" data-f="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-f="language" aria-pressed="false">Language</button>
+          <button class="chip" type="button" data-f="health" aria-pressed="false">Healthcare</button>
+          <button class="chip" type="button" data-f="civic" aria-pressed="false">Civic tech</button>
+          <button class="chip" type="button" data-f="web" aria-pressed="false">Web and APIs</button>
+        </div>
+      </div>
+      <div class="grid" id="grid">
+        <article class="card" data-c="language">
+          <span class="tag">Language · NLP</span>
+          <h3>KikuyuSent</h3>
+          <span class="badge">1st Runner-Up, Strathmore University</span>
+          <p>A Duolingo-style app for learning Kikuyu, extending to Dholuo. Built from almost no structured data, so the language material had to be created before the app could teach anything.</p>
+          <a class="src" href="https://github.com/Craggy-sense/KikuyuSent">Code on GitHub</a>
+          <ul class="stack"><li>NLP</li><li>Kikuyu</li><li>Dholuo</li></ul>
+        </article>
+        <article class="card" data-c="health">
+          <span class="tag">Healthcare AI · Hackathon 2026</span>
+          <h3>Precision Oncology AI Agent</h3>
+          <p>An agent that reads FHIR R4 patient records and drafts multidisciplinary tumor-board reports. Calls are protected with API keys and every request is logged.</p>
+          <ul class="stack"><li>Google ADK</li><li>FastAPI</li><li>A2A protocol</li><li>FHIR R4</li></ul>
+        </article>
+        <article class="card" data-c="health">
+          <span class="tag">Healthcare AI · Hackathon 2026</span>
+          <h3>OncoMatch AI</h3>
+          <p>Matches patients and clinicians to clinical trials. Access is role-based, and uploaded PDFs are parsed in memory and deleted straight away, so no patient file is kept.</p>
+          <ul class="stack"><li>ClinicalTrials.gov API v2</li><li>Role-based access</li></ul>
+        </article>
+        <article class="card" data-c="civic">
+          <span class="tag">Civic tech · KISP x GDSAI Hackathon</span>
+          <h3>JusticeFlow</h3>
+          <p>The core triage assistant. It guides people making a complaint through intake in English and Swahili.</p>
+          <ul class="stack"><li>Triage flow</li><li>English</li><li>Swahili</li></ul>
+        </article>
+        <article class="card" data-c="civic">
+          <span class="tag">Civic tech</span>
+          <h3>Mind Rafiki</h3>
+          <p>WhatsApp triage and escalation workflows for gender-based violence support, so a person in distress reaches the right help on a channel they already use.</p>
+          <ul class="stack"><li>WhatsApp</li><li>Twilio</li><li>Escalation workflows</li></ul>
+        </article>
+        <article class="card" data-c="web">
+          <span class="tag">Web · Full stack</span>
+          <h3>MentorLink</h3>
+          <p>A mentoring platform with separate portals for students, mentors and admins, each with its own access rules.</p>
+          <ul class="stack"><li>React</li><li>Node/Express</li><li>SQLite</li><li>JWT</li></ul>
+        </article>
+        <article class="card" data-c="web">
+          <span class="tag">Backend · APIs</span>
+          <h3>Library Management System</h3>
+          <p>A REST API for running a library, with token-based sign-in.</p>
+          <ul class="stack"><li>Java</li><li>Spring Boot</li><li>MySQL</li><li>JWT</li></ul>
+        </article>
+      </div>
+      <p class="mono" id="count" style="margin-top:18px" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="path">
+    <div class="wrap">
+      <div class="head"><h2>Where I have worked</h2></div>
+      <div class="path">
+        <div class="job">
+          <span class="mono">2022 to now · part-time</span>
+          <div>
+            <h3>IT Specialist</h3>
+            <p class="org">Sayona Worth Solutions (Sayonapps), Nairobi</p>
+            <ul>
+              <li>Run the websites, hosting, DNS and business email for a home-appliance distributor with 200+ dealers across Kenya.</li>
+              <li>Self-host Odoo ERP with PostgreSQL in Docker on Linux: setup, updates, recovery and troubleshooting.</li>
+              <li>Build and maintain WooCommerce stores, integrate Paystack payments and run Jumia sales channels.</li>
+              <li>Set up CRM workflows in Zoho One and build WhatsApp and website bot integrations.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <span class="mono">Feb to Apr 2026</span>
+          <div>
+            <h3>Implementation Engineer Intern</h3>
+            <p class="org">NLS Tech Solutions, Nairobi</p>
+            <ul>
+              <li>Tested REST and SOAP APIs in Postman for banking and lending integrations, and debugged integration errors across fintech workflows.</li>
+              <li>Traced failures across microservices in a live environment to their root causes.</li>
+              <li>Built React interface components and supported a dashboard migration to React.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="job">
+          <span class="mono">2026</span>
+          <div>
+            <h3>Webmaster</h3>
+            <p class="org">Vook Voice International</p>
+            <ul><li>Implemented and tested website features from business requirements.</li></ul>
+          </div>
+        </div>
+        <div class="job">
+          <span class="mono">Jan 2025 to now</span>
+          <div>
+            <h3>Finance and Events Lead</h3>
+            <p class="org">Google Developer Groups on Campus, Strathmore University</p>
+            <ul><li>Plan and budget tech events and speaker sessions on AI, cloud, web and cybersecurity.</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="wrap">
+      <div class="head"><h2>What I work with</h2><p class="mono" style="margin:0">Grouped by how much I have used it</p></div>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Used at work and in shipped projects</h3><span class="mono">strongest</span>
+          <ul><li>Python</li><li>SQL</li><li>REST APIs</li><li>Postman</li><li>Git and GitHub</li><li>Docker</li><li>Linux</li><li>WordPress and WooCommerce</li><li>Paystack</li><li>Zoho CRM</li><li>DNS, SPF, DKIM</li><li>Power BI</li><li>Tableau</li></ul>
+        </div>
+        <div class="tier two">
+          <h3>Working knowledge</h3><span class="mono">built real things with these</span>
+          <ul><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Node and Express</li><li>Flask</li><li>FastAPI</li><li>Java and Spring Boot</li><li>JWT auth</li><li>PostgreSQL</li><li>MySQL</li><li>SQLite</li><li>AWS</li></ul>
+        </div>
+        <div class="tier three">
+          <h3>Used, still growing</h3><span class="mono">hands-on, not yet deep</span>
+          <ul><li>Kubernetes</li><li>Google Cloud</li><li>Nginx</li><li>Vue.js</li><li>PHP</li><li>CCNA (studying)</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learning">
+    <div class="wrap">
+      <div class="head"><h2>Education and credentials</h2></div>
+      <div class="creds">
+        <ul>
+          <li><strong>BBIT, Strathmore University</strong><span>Sep 2022 to Aug 2027 (expected), evening programme</span></li>
+          <li><strong>Diploma in BIT, Strathmore University</strong><span>Sep 2022 to Aug 2023</span></li>
+        </ul>
+        <ul>
+          <li><strong>Certified Ethical Hacker (CEH)</strong><span>EC-Council</span></li>
+          <li><strong>IBM Cybersecurity Fundamentals</strong><span>May 2025</span></li>
+          <li><strong>ALX Software Engineering</strong><span>2022 to 2024</span></li>
+          <li><strong>CTF competitor</strong><span>including the Safaricom CTF</span></li>
+        </ul>
+        <ul>
+          <li><strong>Languages</strong><span>English, Kiswahili, French (learning)</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <p class="mono">Open to remote roles, internships and fellowships</p>
+      <h2>Let's build something.</h2>
+      <p>The quickest way to reach me is through GitHub or LinkedIn.</p>
+      <div class="cta">
+        <a class="btn solid" href="https://github.com/Craggy-sense">github.com/Craggy-sense</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/memusi-robi-0b43601b1">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span class="mono">© Memusi Robi</span><span class="mono">Nairobi · EAT (UTC+3)</span></div></footer>
+
+<script>
+// theme toggle (remembers the choice)
+(function () {
+  var root = document.documentElement, btn = document.getElementById("theme");
+  var saved = null; try { saved = localStorage.getItem("theme"); } catch (e) {}
+  if (saved) root.setAttribute("data-theme", saved);
+  function current() { return root.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); }
+  function label() { btn.textContent = current() === "dark" ? "Light mode" : "Dark mode"; }
+  btn.addEventListener("click", function () {
+    var next = current() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next); try { localStorage.setItem("theme", next); } catch (e) {}
+    label(); draw(); if (window.paintMaze) paintMaze();
+  });
+  label();
+})();
+
+// Nairobi clock
+(function () {
+  var el = document.getElementById("clock");
+  var f = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Nairobi", hour: "2-digit", minute: "2-digit", hour12: false });
+  function tick() { el.textContent = "Nairobi " + f.format(new Date()) + " EAT"; }
+  tick(); setInterval(tick, 20000);
+})();
+
+// project filter
+(function () {
+  var chips = document.querySelectorAll(".chip"), cards = document.querySelectorAll(".card"), count = document.getElementById("count");
+  function apply(f) {
+    var n = 0;
+    cards.forEach(function (c) { var show = f === "all" || c.dataset.c === f; c.hidden = !show; if (show) n++; });
+    chips.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.f === f)); });
+    count.textContent = n + (n === 1 ? " project" : " projects") + " shown";
+  }
+  chips.forEach(function (b) { b.addEventListener("click", function () { apply(b.dataset.f); }); });
+  apply("all");
+})();
+
+// dot field behind the hero: dots in flag colours that lean away from the cursor
+var draw = function () {};
+(function () {
+  var cv = document.getElementById("field"), ctx = cv.getContext("2d"), dots = [], mx = -999, my = -999, raf = 0;
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function build() {
+    var r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = r.width * dpr; cv.height = r.height * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    dots = []; var gap = r.width < 600 ? 26 : 32;
+    for (var y = gap / 2; y < r.height; y += gap) for (var x = gap / 2; x < r.width; x += gap) {
+      var k = (Math.sin(x * 0.013) + Math.cos(y * 0.017)) ;
+      dots.push({ x: x, y: y, ox: x, oy: y, c: k > 0.9 ? 1 : k < -1.1 ? 2 : 0 });
+    }
+  }
+  draw = function () {
+    var r = cv.getBoundingClientRect(); ctx.clearRect(0, 0, r.width, r.height);
+    var cols = [css("--muted"), css("--red"), css("--green")];
+    for (var i = 0; i < dots.length; i++) {
+      var d = dots[i], dx = d.x - mx, dy = d.y - my, dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 120 && !reduce) { var f = (120 - dist) / 120; d.x += (dx / (dist || 1)) * f * 6; d.y += (dy / (dist || 1)) * f * 6; }
+      d.x += (d.ox - d.x) * 0.08; d.y += (d.oy - d.y) * 0.08;
+      ctx.globalAlpha = d.c === 0 ? 0.22 : 0.75; ctx.fillStyle = cols[d.c];
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.c === 0 ? 1.6 : 2.4, 0, 6.283); ctx.fill();
+    }
+  };
+  function loop() { draw(); raf = requestAnimationFrame(loop); }
+  function start() { cancelAnimationFrame(raf); build(); draw(); if (!reduce) loop(); }
+  var hero = cv.parentElement;
+  hero.addEventListener("mousemove", function (e) { var r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  hero.addEventListener("mouseleave", function () { mx = my = -999; });
+  addEventListener("resize", start); start();
+})();
+
+// maze: collect skills, reach the exit
+(function () {
+  var ITEMS = [
+    { s: "Py", k: "Python", t: "Language", d: "Behind the oncology agent (FastAPI) and the work in KikuyuSent." },
+    { s: "SQL", k: "SQL and PostgreSQL", t: "Data", d: "The ERP I look after runs on PostgreSQL, in Docker, on a Linux server." },
+    { s: "Dk", k: "Docker and Linux", t: "Infrastructure", d: "Setup, updates and recovery of a self-hosted ERP, plus DNS, SPF and DKIM for business email." },
+    { s: "API", k: "REST and SOAP APIs", t: "Integration", d: "Tested banking and lending integrations in Postman and traced failures across microservices during an internship." },
+    { s: "Pay", k: "Payments", t: "E-commerce", d: "Paystack payments and Jumia sales channels for a Kenyan e-commerce business." },
+    { s: "TS", k: "React and TypeScript", t: "Front end", d: "React components for a microfinance system, and TypeScript projects shipped." },
+    { s: "Nd", k: "Node and Express", t: "Back end", d: "MentorLink: separate student, mentor and admin portals with JWT sign-in." },
+    { s: "Sec", k: "Security", t: "Security", d: "CEH certified. CTF competitor, including the Safaricom CTF. OpenVAS scans and remediation support." },
+    { s: "AI", k: "AI and NLP", t: "AI", d: "KikuyuSent, 1st Runner-Up at Strathmore. JusticeFlow guides complainants through intake in English and Swahili." },
+    { s: "Hc", k: "Healthcare AI", t: "AI", d: "An agent that drafts tumor-board reports from FHIR R4 records, and a trial-matching app that deletes uploaded PDFs after parsing." },
+    { s: "+", k: "Still growing", t: "Growing", grow: true, d: "Kubernetes, Google Cloud, Nginx, Vue.js and PHP: used hands-on, not yet deep. CCNA in progress." }
+  ];
+  var cv = document.getElementById("mazeCanvas"), ctx = cv.getContext("2d");
+  var found = document.getElementById("mfound"), bag = document.getElementById("mbag"), count = document.getElementById("mcount"), bar = document.getElementById("mbar");
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var COLS, ROWS, cell, pad = 10, grid, start, exit, nodes, got, trail, pos, queue, drawn = { x: 0, y: 0 }, raf = 0;
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function css(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  var DIR = { u: [0, -1, "n", "s"], d: [0, 1, "s", "n"], l: [-1, 0, "w", "e"], r: [1, 0, "e", "w"] };
+
+  function generate() {
+    var rand = rng(2027), i, x, y;
+    grid = []; for (i = 0; i < COLS * ROWS; i++) grid.push({ n: 1, e: 1, s: 1, w: 1, v: 0 });
+    var st = [0]; grid[0].v = 1;
+    while (st.length) {
+      var c = st[st.length - 1], cx = c % COLS, cy = (c / COLS) | 0, opts = [];
+      Object.keys(DIR).forEach(function (k) { var nx = cx + DIR[k][0], ny = cy + DIR[k][1]; if (nx >= 0 && ny >= 0 && nx < COLS && ny < ROWS && !grid[ny * COLS + nx].v) opts.push(k); });
+      if (!opts.length) { st.pop(); continue; }
+      var k = opts[(rand() * opts.length) | 0], n = (cy + DIR[k][1]) * COLS + cx + DIR[k][0];
+      grid[c][DIR[k][2]] = 0; grid[n][DIR[k][3]] = 0; grid[n].v = 1; st.push(n);
+    }
+    // distances from start
+    var dist = new Array(COLS * ROWS).fill(-1), q = [0]; dist[0] = 0;
+    while (q.length) { var a = q.shift(), ax = a % COLS, ay = (a / COLS) | 0;
+      Object.keys(DIR).forEach(function (k) { if (grid[a][DIR[k][2]]) return; var b = (ay + DIR[k][1]) * COLS + ax + DIR[k][0]; if (dist[b] < 0) { dist[b] = dist[a] + 1; q.push(b); } }); }
+    var order = dist.map(function (d, i) { return i; }).sort(function (a, b) { return dist[a] - dist[b]; });
+    exit = order[order.length - 1]; start = 0;
+    var dead = order.filter(function (i) { var o = ["n", "e", "s", "w"].filter(function (w) { return !grid[i][w]; }).length; return o === 1 && i !== start && i !== exit; });
+    var pool = dead.length >= ITEMS.length ? dead : dead.concat(order.filter(function (i) { return dead.indexOf(i) < 0 && i !== start && i !== exit && dist[i] > 3; }));
+    nodes = {}; var step = pool.length / ITEMS.length;
+    ITEMS.forEach(function (it, n) { nodes[pool[Math.min(pool.length - 1, Math.floor(n * step))]] = n; });
+  }
+
+  function size() {
+    var narrow = cv.parentElement.clientWidth < 520;
+    var nc = narrow ? 9 : 13, nr = narrow ? 12 : 9;
+    var w = cv.parentElement.clientWidth, dpr = Math.min(devicePixelRatio || 1, 2);
+    cell = Math.floor((w - pad * 2) / nc);
+    var cw = cell * nc + pad * 2, ch = cell * nr + pad * 2;
+    cv.style.height = ch + "px"; cv.style.width = cw + "px"; cv.width = cw * dpr; cv.height = ch * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (nc !== COLS || nr !== ROWS) { COLS = nc; ROWS = nr; generate(); reset(true); }
+    drawn = center(pos);
+  }
+  function center(i) { return { x: pad + (i % COLS) * cell + cell / 2, y: pad + ((i / COLS) | 0) * cell + cell / 2 }; }
+
+  function reset(silent) {
+    got = {}; trail = {}; pos = start; trail[start] = 1; queue = []; drawn = center(pos);
+    bag.innerHTML = '<li class="empty">Nothing collected yet</li>'; count.textContent = "0 / " + ITEMS.length; bar.style.width = "0";
+    if (!silent) found.innerHTML = '<span class="tag">Start here</span><h3>Walk into a green ring.</h3><p>Each one opens a note on where I used that skill. The striped square at the far end is the exit.</p>';
+    kick();
+  }
+
+  function collect(n, show) {
+    var it = ITEMS[n]; if (!got[n]) {
+      got[n] = 1; if (bag.querySelector(".empty")) bag.innerHTML = "";
+      var li = document.createElement("li"); li.textContent = it.k; if (it.grow) li.className = "grow"; bag.appendChild(li);
+      var c = Object.keys(got).length; count.textContent = c + " / " + ITEMS.length; bar.style.width = (c / ITEMS.length * 100) + "%";
+    }
+    if (show) found.innerHTML = '<span class="tag' + (it.grow ? ' grow' : '') + '"></span><h3></h3><p></p>', found.children[0].textContent = it.t, found.children[1].textContent = it.k, found.children[2].textContent = it.d;
+  }
+  function atExit() {
+    var c = Object.keys(got).length, left = ITEMS.length - c;
+    found.innerHTML = '<span class="tag">Exit</span><h3>You found the way out.</h3><p></p><div class="row" style="margin-top:14px"><a class="small" href="https://github.com/Craggy-sense">GitHub</a><a class="small" href="https://www.linkedin.com/in/memusi-robi-0b43601b1">LinkedIn</a></div>';
+    found.querySelector("p").textContent = left ? left + " skill" + (left > 1 ? "s" : "") + " still hidden in the maze. Walk back in, or read them all below." : "You collected all " + ITEMS.length + ". Let's build something.";
+  }
+
+  function open(i, k) { return !grid[i][DIR[k][2]]; }
+  function move(k) {
+    if (queue.length) return;
+    var i = pos, path = [];
+    while (true) {
+      if (!open(i, k)) break;
+      var x = (i % COLS) + DIR[k][0], y = ((i / COLS) | 0) + DIR[k][1]; i = y * COLS + x; path.push(i);
+      if (i in nodes || i === exit) break;
+      var ways = Object.keys(DIR).filter(function (d) { return d !== opposite(k) && open(i, d); });
+      if (ways.length !== 1) break;      // junction or dead end: stop
+      k = ways[0];
+    }
+    queue = path; kick();
+  }
+  function opposite(k) { return { u: "d", d: "u", l: "r", r: "l" }[k]; }
+
+  function kick() { cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+  function tick() {
+    if (queue.length) {
+      var t = center(queue[0]), dx = t.x - drawn.x, dy = t.y - drawn.y, d = Math.hypot(dx, dy), sp = reduce ? 9999 : cell * 0.28;
+      if (d <= sp) { drawn = t; pos = queue.shift(); trail[pos] = 1; arrive(); } else { drawn.x += dx / d * sp; drawn.y += dy / d * sp; }
+    }
+    paint();
+    if (queue.length) raf = requestAnimationFrame(tick);
+  }
+  function arrive() { if (pos in nodes) collect(nodes[pos], !queue.length || true); if (pos === exit && !queue.length) atExit(); }
+
+  function paint() {
+    var w = cv.clientWidth, h = cv.clientHeight, ink = css("--ink"), red = css("--red"), green = css("--green"), muted = css("--muted");
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = red; ctx.globalAlpha = 0.09;
+    Object.keys(trail).forEach(function (i) { ctx.fillRect(pad + (i % COLS) * cell, pad + ((i / COLS) | 0) * cell, cell, cell); });
+    ctx.globalAlpha = 1; ctx.strokeStyle = ink; ctx.lineWidth = Math.max(2, cell * 0.07); ctx.lineCap = "round";
+    ctx.beginPath();
+    for (var i = 0; i < grid.length; i++) {
+      var x = pad + (i % COLS) * cell, y = pad + ((i / COLS) | 0) * cell, g = grid[i];
+      if (g.n) { ctx.moveTo(x, y); ctx.lineTo(x + cell, y); }
+      if (g.w) { ctx.moveTo(x, y); ctx.lineTo(x, y + cell); }
+      if (g.s && ((i / COLS) | 0) === ROWS - 1) { ctx.moveTo(x, y + cell); ctx.lineTo(x + cell, y + cell); }
+      if (g.e && i % COLS === COLS - 1) { ctx.moveTo(x + cell, y); ctx.lineTo(x + cell, y + cell); }
+      if (g.s && ((i / COLS) | 0) < ROWS - 1) { ctx.moveTo(x, y + cell); ctx.lineTo(x + cell, y + cell); }
+      if (g.e && i % COLS < COLS - 1) { ctx.moveTo(x + cell, y); ctx.lineTo(x + cell, y + cell); }
+    }
+    ctx.stroke();
+    // exit: tri-colour square
+    var e = center(exit), r = cell * 0.3; [ink, red, green].forEach(function (c, n) { ctx.fillStyle = c; ctx.fillRect(e.x - r, e.y - r + n * (2 * r / 3), 2 * r, 2 * r / 3); });
+    // skill nodes
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.font = "500 " + Math.max(9, cell * 0.2) + "px 'IBM Plex Mono', monospace";
+    Object.keys(nodes).forEach(function (i) {
+      var n = nodes[i], c = center(+i), it = ITEMS[n], on = got[n];
+      ctx.beginPath(); ctx.arc(c.x, c.y, cell * 0.27, 0, 6.283);
+      ctx.setLineDash(it.grow ? [4, 3] : []); ctx.lineWidth = 2.5; ctx.strokeStyle = it.grow ? muted : green; ctx.stroke(); ctx.setLineDash([]);
+      if (on) { ctx.fillStyle = it.grow ? muted : green; ctx.fill(); ctx.fillStyle = css("--bg"); } else ctx.fillStyle = it.grow ? muted : green;
+      ctx.fillText(it.s, c.x, c.y + 1);
+    });
+    // player
+    ctx.shadowColor = red; ctx.shadowBlur = 14; ctx.fillStyle = red; ctx.beginPath(); ctx.arc(drawn.x, drawn.y, cell * 0.17, 0, 6.283); ctx.fill(); ctx.shadowBlur = 0;
+  }
+
+  var KEYS = { ArrowUp: "u", ArrowDown: "d", ArrowLeft: "l", ArrowRight: "r", w: "u", s: "d", a: "l", d: "r", W: "u", S: "d", A: "l", D: "r" };
+  cv.addEventListener("keydown", function (e) { var k = KEYS[e.key]; if (k) { e.preventDefault(); move(k); } });
+  cv.addEventListener("click", function () { cv.focus(); });
+  var tx = 0, ty = 0;
+  cv.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  cv.addEventListener("touchend", function (e) {
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 24) return;
+    move(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "r" : "l") : (dy > 0 ? "d" : "u"));
+  }, { passive: true });
+  document.querySelectorAll(".dpad button").forEach(function (b) { b.addEventListener("click", function () { move(b.dataset.d); cv.focus({ preventScroll: true }); }); });
+  document.getElementById("mreset").addEventListener("click", function () { reset(false); });
+  document.getElementById("mall").addEventListener("click", function () {
+    ITEMS.forEach(function (it, n) { collect(n, false); });
+    found.innerHTML = '<span class="tag">Everything I have used</span><h3>All ' + ITEMS.length + ' skills</h3><p></p>';
+    found.querySelector("p").textContent = ITEMS.map(function (i) { return i.k; }).join(", ") + ". Details are in the sections below.";
+    paint();
+  });
+  addEventListener("resize", function () { size(); paint(); });
+  window.paintMaze = paint;
+  size(); paint();
+})();
+</script>
+</body>
+</html>
